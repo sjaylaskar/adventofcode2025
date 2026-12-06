@@ -70,4 +70,8 @@ public class Point extends LongPair {
     public double distance(Point otherPoint) {
         return Math.sqrt(squaredDistance(otherPoint));
     }
+
+    public static Point of(Point p) {
+        return new Point(p.x(), p.y());
+    }
 }
