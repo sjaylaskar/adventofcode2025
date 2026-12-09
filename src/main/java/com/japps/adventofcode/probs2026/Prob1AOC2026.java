@@ -36,19 +36,16 @@ public final class Prob1AOC2026 extends AbstractSolvable implements Loggable {
     private void compute() throws IOException {
 		List<String> lines = lines();
 		List<Long> numbers = lines.stream().map(Long::parseLong).toList();
-		println(numbers.stream()
-				.collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-				.entrySet().stream()
-				.sorted(Map.Entry.<Long, Long>comparingByValue().reversed())
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.reduce(1L, (a, b) -> a * b));
-		println(numbers.stream()
-				.collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-				.entrySet().stream()
-				.sorted(Map.Entry.<Long, Long>comparingByValue())
-				.limit(3)
-				.map(Map.Entry::getKey)
-				.reduce(1L, (a, b) -> a * b));
+		println(sortedIdsProduct(numbers, Map.Entry.<Long, Long> comparingByValue().reversed()));
+		println(sortedIdsProduct(numbers, Map.Entry.comparingByValue()));
     }
+
+	private static Long sortedIdsProduct(List<Long> numbers, Comparator<Map.Entry<Long, Long>> comparator) {
+		return numbers.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+				.entrySet().stream()
+				.sorted(comparator)
+				.limit(3)
+				.map(Map.Entry::getKey)
+				.reduce(1L, (a, b) -> a * b);
+	}
 }

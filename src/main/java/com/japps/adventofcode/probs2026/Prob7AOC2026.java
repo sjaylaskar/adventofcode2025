@@ -133,5 +133,4 @@ public final class Prob7AOC2026 extends AbstractSolvable implements Loggable {
         }
         return matches;
     }
-
 }
