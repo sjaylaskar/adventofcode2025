@@ -36,10 +36,13 @@ public interface Solvable {
      * @throws IOException Signals that an I/O exception has occurred.
      */
     default List<String> lines() throws IOException {
-
         try (final Stream<String> fileLinesStream = Files.lines(Paths.get(determineInputFilePath()))) {
             return fileLinesStream.collect(Collectors.toList());
         }
+    }
+
+    default String linesAsString() throws IOException {
+        return Files.readString(Paths.get(determineInputFilePath()));
     }
 
     default char[][] linesAsCharArray() throws IOException {

@@ -22,6 +22,8 @@ public class IntPair implements Comparable<IntPair> {
     /** The y. */
     private int y;
 
+	public static final IntPair NONE = IntPair.of(-1, -1);
+
     public static IntPair of(final int x, final int y) {
     	return new IntPair(x, y);
     }

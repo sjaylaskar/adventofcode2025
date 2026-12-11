@@ -190,4 +190,15 @@ public final class ProblemSolverUtil implements Loggable {
 		objects.addAll(elements);
         return objects;
     }
+
+    public static IntPair indicatedPointOrNone(Object[][] arr, Object indicator, IntPair searchStartPoint) {
+        for (int i = searchStartPoint.getX(); i < rows(arr); i++) {
+            for (int j = searchStartPoint.getY(); j < cols(arr, i); j++) {
+                if (Objects.equals(arr[i][j], indicator)) {
+                    return IntPair.of(i, j);
+                }
+            }
+        }
+        return IntPair.NONE;
+    }
 }

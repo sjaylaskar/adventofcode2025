@@ -19,6 +19,10 @@ public final class BFSShortestPathSquareMatrix {
     public static int compute(Object[][] arr, Object startIndicator, Object endIndicator, Object obstacleIndicator) {
         Point startPoint = Point.of(indicatedPoint(arr, startIndicator), 0);
         Point endPoint = Point.of(indicatedPoint(arr, endIndicator), -1);
+        return compute(arr, startPoint, endPoint, obstacleIndicator);
+    }
+
+    public static int compute(Object[][] arr, Point startPoint, Point endPoint, Object obstacleIndicator) {
         Queue<Point> pointsQueue = new LinkedList<>();
         pointsQueue.add(startPoint);
         Set<Point> visitedCoordinates = new HashSet<>();
@@ -54,24 +58,24 @@ public final class BFSShortestPathSquareMatrix {
                 .collect(Collectors.toSet());
     }
 
-    private static final class Point {
+    public static final class Point {
         IntPair coordinate;
         int sourceDistance;
 
-        private Point(IntPair coordinate, int sourceDistance) {
+        public Point(IntPair coordinate, int sourceDistance) {
             this.coordinate = coordinate;
             this.sourceDistance = sourceDistance;
         }
 
-        static Point of(IntPair coordinate, int sourceDistance) {
+        public static Point of(IntPair coordinate, int sourceDistance) {
             return new Point(coordinate, sourceDistance);
         }
 
-        IntPair coordinate() {
+        public IntPair coordinate() {
             return coordinate;
         }
 
-        int sourceDistance() {
+        public int sourceDistance() {
             return sourceDistance;
         }
 
